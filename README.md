@@ -29,8 +29,8 @@ Repository popularity helps establish credibility but does not override security
 
 ## Shared skills and programs
 
-- **Teach Me:** [reviewed source and license](downloads/source/teach-me/), [versioned download](downloads/teach-me-10fcc17a.zip), [usage guide](docs/TEACH-ME-GUIDE.md). Tested in ChatGPT; independent teammate use and Claude compatibility are not yet verified.
-- **DeepTutor:** program scanning completed; [latest reviewed test report](scans/results/scan-20261129-deeptutor-f19c4e82b6/report.json). Recommendation: Proceed with caution. Not a cleared program package.
+- **Teach Me:** [reviewed skill and download](downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/), [usage guide](docs/TEACH-ME-GUIDE.md). Available for controlled team testing; independent teammate use and Claude compatibility are not yet verified.
+- **DeepTutor:** [program under review](scans/reviews/deeptutor/). Proceed with caution; not a cleared program download.
 - This repository is currently public. Read access is available; authenticated write access and organization ownership must be verified separately. Never submit private client data, secrets or confidential source.
 
 ## Where things live

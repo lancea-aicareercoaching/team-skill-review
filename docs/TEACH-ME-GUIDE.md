@@ -16,11 +16,11 @@ The skill requests a running Markdown learning checklist. Use a separate practic
 
 ## Files to download
 
-Open `downloads/teach-me-10fcc17a.zip` in this repository and use GitHub's download button. Extract it to inspect its `teach-me/SKILL.md` and `teach-me/LICENSE`. Keep the full MIT notice when redistributing.
+Open `downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/teach-me-10fcc17a.zip` in this repository and use GitHub's download button. Extract it to inspect its `teach-me/SKILL.md` and `teach-me/LICENSE`. Keep the full MIT notice when redistributing.
 
-The skill file is an unchanged copy of the reviewed upstream version. Its Git blob SHA is `cd7957564fbcff050917e606123ca8c6a78e2673`. Package SHA-256 hashes are in `downloads/teach-me-10fcc17a.sha256.txt`.
+The skill file is an unchanged copy of the reviewed upstream version. Its Git blob SHA is `cd7957564fbcff050917e606123ca8c6a78e2673`. Package SHA-256 hashes are in `downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/SHA256SUMS.txt`.
 
-The source folder is also available at [downloads/source/teach-me](../downloads/source/teach-me). Downloading the whole repository ZIP is not the same as downloading the skill package.
+The source folder is also available at [downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb](../downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb). Downloading the whole repository ZIP is not the same as downloading the skill package.
 
 ## ChatGPT: observed installation route
 
