@@ -2,6 +2,10 @@
 
 Use MAJOR.MINOR.PATCH for portable Skill Scanner packages. This version is separate from NVIDIA SkillSpector's version and the scanned skill's source commit. Earlier downloads were unversioned; no historical release numbers have been invented.
 
+## 1.0.0 — proposed layout migration
+
+- Move live requests, results, cache, scripts and regression tests into `scans/`; keep workflow definitions in `.github/workflows/`. Preserve historical evidence and exact request IDs. New package required for the changed request/result contract. No recommendation or scanner changes.
+
 ## Backend contextual evidence extension v1
 
 - Preserve bounded detailed CodeQL, OSV and embedded SkillSpector evidence with truncation flags. No new scanners, cache changes or deployment exceptions.

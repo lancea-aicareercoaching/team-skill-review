@@ -27,8 +27,8 @@ NAME_RE = re.compile(r"[A-Za-z0-9_.-]{1,100}")
 
 def request_id(path):
     p = PurePosixPath(path)
-    if p.parent != PurePosixPath(".scan-requests") or p.suffix != ".json" or not ID_RE.fullmatch(p.stem):
-        raise ValueError("Request must be .scan-requests/<unique-lowercase-id>.json")
+    if p.parent != PurePosixPath("scans/skill-requests") or p.suffix != ".json" or not ID_RE.fullmatch(p.stem):
+        raise ValueError("Request must be scans/skill-requests/<unique-lowercase-id>.json")
     return p.stem
 
 def validate_request(data):
@@ -261,7 +261,7 @@ def run_request(request_path, output_root=Path("chat-results"), api=github_api, 
                 result["inspection"] = {k: report.get("analysis_completeness", {}).get(k) for k in
                                         ("status", "coverage_percent", "is_complete", "total_components", "fully_inspected_files", "partially_inspected_files")}
                 result["finding_count"] = len(report.get("issues", []))
-                result["report_path"] = f".scan-results/{rid}/report.json"
+                result["report_path"] = f"scans/results/{rid}/report.json"
                 result["scanner_version"] = report.get("metadata", {}).get("skillspector_version")
     except (ValueError, KeyError, TypeError, OSError, subprocess.SubprocessError) as exc:
         result["state"] = "scan_error"
@@ -282,13 +282,13 @@ def select_changed_request():
             "ref": os.environ.get("SCAN_REF", "HEAD") or "HEAD",
             **({"skill_path": os.environ["SCAN_SKILL_PATH"]} if os.environ.get("SCAN_SKILL_PATH") else {}),
         })
-        path = f".scan-requests/{rid}.json"
-        Path(".scan-requests").mkdir(exist_ok=True)
+        path = f"scans/skill-requests/{rid}.json"
+        Path("scans/skill-requests").mkdir(parents=True, exist_ok=True)
         Path(path).write_text(json.dumps({key: request[key] for key in ("repository_url", "ref", "skill_path") if request[key] is not None}), encoding="utf-8")
     else:
         sha = os.environ["GITHUB_SHA"]
         raw = subprocess.check_output(["git", "diff-tree", "--no-commit-id", "--name-only", "--diff-filter=A", "-r", sha], text=True)
-        paths = [p for p in raw.splitlines() if p.startswith(".scan-requests/") and p.endswith(".json")]
+        paths = [p for p in raw.splitlines() if p.startswith("scans/skill-requests/") and p.endswith(".json")]
         if len(paths) != 1:
             raise ValueError("Create exactly one new request file per commit; use a new id for each scan")
         path = paths[0]
@@ -345,7 +345,7 @@ def publish(folder, api=github_api):
             if len(content) > 16384:
                 raise ValueError("Decision note too large")
             content.decode("utf-8")
-        endpoint = f"/repos/{repo}/contents/.scan-results/{rid}/{name}"
+        endpoint = f"/repos/{repo}/contents/scans/results/{rid}/{name}"
         # Create only. Existing results must not silently be overwritten.
         api(endpoint, token=token, method="PUT", data={"message": f"Record scan {rid}: {name}", "branch": "main",
                                                      "content": base64.b64encode(content).decode()})
@@ -373,11 +373,11 @@ def publish_program_cache(status, api=github_api):
         not NAME_RE.fullmatch(p) or p in {".", ".."} for p in parts
     ) or not re.fullmatch(r"[0-9a-f]{40}", commit):
         raise ValueError("Cannot cache an unverified program source")
-    key = f".scan-cache/{PROGRAM_PIPELINE}/{parts[0]}/{parts[1]}/{commit}.json"
+    key = f"scans/cache/{PROGRAM_PIPELINE}/{parts[0]}/{parts[1]}/{commit}.json"
     entry = {"repository_url": source, "source_commit": commit, "pipeline_version": PROGRAM_PIPELINE,
              "request_id": status["request_id"], "antivirus_included": False,
-             "result_path": f".scan-results/{status['request_id']}/result.json",
-             "report_path": f".scan-results/{status['request_id']}/report.json"}
+             "result_path": f"scans/results/{status['request_id']}/result.json",
+             "report_path": f"scans/results/{status['request_id']}/report.json"}
     destination = os.environ["GITHUB_REPOSITORY"]
     endpoint = f"/repos/{destination}/contents/{key}"
     payload = {"message": f"Index reusable program scan {status['request_id']}",

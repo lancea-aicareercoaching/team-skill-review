@@ -4,7 +4,7 @@ Shared cloud security scanner and reviewed GitHub skill library.
 
 ## Start here — Skill Scanner V1
 
-1. Use the team's current **Skill Scanner V1 (v0.20.1)** package in ChatGPT. If you do not have it, obtain the current package from the team; the old v0.2.1 source in the archive is not the current package.
+1. Use the team's current **Skill Scanner V1 (v1.0.0)** package in ChatGPT. If you do not have it, obtain the current package from the team; the old v0.2.1 source in the archive is not the current package.
 2. Connect GitHub using an account authorized to create scan requests in this repository and read results.
 3. Start a chat, select Skill Scanner V1, and paste a public GitHub link. For example:
    - `Scan this GitHub skill: [link]`
@@ -29,24 +29,24 @@ Repository popularity helps establish credibility but does not override security
 
 ## Shared skills and programs
 
-- **Teach Me:** [reviewed source and license](packages/teach-me/), [versioned download](downloads/teach-me-10fcc17a.zip), [usage guide](docs/TEACH-ME-GUIDE.md). Tested in ChatGPT; independent teammate use and Claude compatibility are not yet verified.
-- **DeepTutor:** program scanning completed; [latest reviewed test report](.scan-results/scan-20261129-deeptutor-f19c4e82b6/report.json). Recommendation: Proceed with caution. Not a cleared program package.
+- **Teach Me:** [reviewed source and license](downloads/source/teach-me/), [versioned download](downloads/teach-me-10fcc17a.zip), [usage guide](docs/TEACH-ME-GUIDE.md). Tested in ChatGPT; independent teammate use and Claude compatibility are not yet verified.
+- **DeepTutor:** program scanning completed; [latest reviewed test report](scans/results/scan-20261129-deeptutor-f19c4e82b6/report.json). Recommendation: Proceed with caution. Not a cleared program package.
 - This repository is currently public. Read access is available; authenticated write access and organization ownership must be verified separately. Never submit private client data, secrets or confidential source.
 
 ## Where things live
 
 | Location | Purpose |
 | --- | --- |
-| [packages/](packages/) | Reviewed skill source packages |
-| [downloads/](downloads/) | Versioned downloads and checksums |
+| [downloads/](downloads/) | Reviewed skill sources, downloads and checksums |
 | [scans/](scans/) | One-click access to workflows, requests and results |
 | [docs/](docs/) | Organized guides and technical protocols |
 | [archive/](archive/) | Retired workflows, old packages, historical tests and review records |
-| [reports/](reports/) | Original retained review evidence |
-| `.scan-results/` | Matching scan reports and evidence |
-| `.scan-requests/`, `.program-requests/`, `.scan-cache/` | Scanner request and reuse records; leave intact |
-| `.github/workflows/`, `scripts/`, `tests/` | Active cloud scanner implementation and tests |
+| `scans/results/` | Matching scan reports and evidence |
+| `scans/skill-requests/`, `scans/program-requests/`, `scans/cache/` | Scanner request and reuse records; leave intact |
+| `.github/workflows/` | Required GitHub Actions location |
 
 Keep the Google Drive knowledge base separate. Preserve licenses and pinned source revisions. Do not delete scan evidence or alter the active workflows as part of routine library maintenance.
 
 **Team setup:** The cloud scanning paths have been tested in ChatGPT. Cross-account use, company ownership transfer and other AI platform compatibility still require verification.
+
+**Migration:** Install the v1.0.0 package before using this layout. Older versions reference the retired root paths. Existing evidence was moved without changing raw report bytes; old links can be recovered from [the pre-migration commit](https://github.com/lancea-aicareercoaching/team-skill-review/tree/b02d9eaddb79edbd626ed1da0fb4a39229d91d6c).

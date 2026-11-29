@@ -31,12 +31,12 @@ def main(folder):
         raise ValueError("Unverified source for skill cache")
     validate_path(skill, allow_root=True)
     segment = "_root" if skill == "." else skill
-    key = f".scan-cache/{SKILL_PIPELINE}/{parts[0]}/{parts[1]}/{commit}/{scanner}/{segment}/entry.json"
+    key = f"scans/cache/{SKILL_PIPELINE}/{parts[0]}/{parts[1]}/{commit}/{scanner}/{segment}/entry.json"
     rid = status["request_id"]
     entry = {"repository_url":status["repository_url"],"source_commit":commit,"scanner_commit":scanner,
         "skill_path":skill,"request_id":rid,"state":status["state"],
         "pipeline_version":SKILL_PIPELINE,"antivirus_included":False,
-        "result_path":f".scan-results/{rid}/result.json","report_path":f".scan-results/{rid}/report.json"}
+        "result_path":f"scans/results/{rid}/result.json","report_path":f"scans/results/{rid}/report.json"}
     endpoint=f"/repos/{os.environ['GITHUB_REPOSITORY']}/contents/{key}"
     refresh_cache(endpoint, {
         "message":f"Index reusable AI skill scan {rid}","branch":"main",
