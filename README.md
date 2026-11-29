@@ -39,8 +39,9 @@ Repository popularity helps establish credibility but does not override security
 | --- | --- |
 | [packages/](packages/) | Reviewed skill source packages |
 | [downloads/](downloads/) | Versioned downloads and checksums |
-| [docs/](docs/) | Guides and technical protocols |
-| [docs/archive/](docs/archive/) | Superseded instructions and fixed example workflows |
+| [scans/](scans/) | One-click access to workflows, requests and results |
+| [docs/](docs/) | Organized guides and technical protocols |
+| [archive/](archive/) | Retired workflows, old packages, historical tests and review records |
 | [reports/](reports/) | Original retained review evidence |
 | `.scan-results/` | Matching scan reports and evidence |
 | `.scan-requests/`, `.program-requests/`, `.scan-cache/` | Scanner request and reuse records; leave intact |

@@ -72,10 +72,10 @@ Check and record:
 | Fresh-conversation recovery | Not tested | Not tested |
 | Another team member's access | Deferred; not verified | Deferred; not verified |
 
-The initial pre-installation conversation was a simulation and is not counted as installation evidence. The checklist test does not prove automatic saving or automatic reloading in future chats. See [learning checklist](../tests/teach-me-learning-checklist.md).
+The initial pre-installation conversation was a simulation and is not counted as installation evidence. The checklist test does not prove automatic saving or automatic reloading in future chats. See [learning checklist](../archive/tests/teach-me-learning-checklist.md).
 
 ## Operating the scans
 
-Use the current Skill Scanner V1 in chat and submit the pinned Teach Me source link. See [the README](../README.md) for the current process. The original fixed Teach Me workflow is retained as a historical example in [docs/archive/workflows](archive/workflows/), not an active Actions workflow.
+Use the current Skill Scanner V1 in chat and submit the pinned Teach Me source link. See [the README](../README.md) for the current process. The original fixed Teach Me workflow is retained as a historical example in [archive/workflows](../archive/workflows/), not an active Actions workflow.
 
 The reviewed source ZIP and checksum are already stored in the repository's downloads folder. Independent teammate access and use remain unverified.
