@@ -1,5 +1,7 @@
-# Cleared programs
+# Program downloads
 
-No cleared program package is currently stored here.
+This directory contains functional, cleared program packages only. No cleared program package is currently available.
 
-[DeepTutor](../../scans/reviews/deeptutor/) has a completed scan but unresolved material security findings. Its pinned source reference and reports are kept separately from this download directory.
+DeepTutor: [review status](../../scans/reviews/deeptutor/). The review folder is not an installer or application. Source and installer publication remain pending clearance.
+
+[Functional package requirements](../../docs/PROGRAM-PACKAGING.md)

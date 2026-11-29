@@ -9,3 +9,7 @@ For an AI that does not already know this repository, add the following one-time
 ## Publication contract
 
 After an eligible review and explicit authorization for the exact files, version and destination, preserve license and source SHA; publish into downloads/skills/<id>/<source-commit>/ or downloads/programs/<id>/<source-commit>/ only if the applicable deployment gate permits. Update downloads/index.json in the same guarded commit as the package, retaining other entries and historical version folders. Verify index and package readback, exact blob identity, review status and links. Do not index an uncleared program as downloadable. Do not change workflows, permissions or visibility. Team-wide use requires an independent teammate test.
+
+## Functional distribution (v1.2.0)
+
+Apply [program packaging requirements](PROGRAM-PACKAGING.md) before publishing software. Keep scan evidence separate from complete functional packages. Do not create a download entry for blocked software. No new automation or marketplace is required.
