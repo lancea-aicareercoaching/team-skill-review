@@ -76,6 +76,6 @@ The initial pre-installation conversation was a simulation and is not counted as
 
 ## Operating the scans
 
-For Teach Me, use Actions > Scan Teach Me > Run workflow > main. Results appear under that run's Summary > Artifacts as `static-review-teach-me`. Artifacts expire after seven days; preserve evidence needed for review in the repository. The current workflow scans this fixed source version, not arbitrary GitHub links.
+Use the current Skill Scanner V1 in chat and submit the pinned Teach Me source link. See [the README](../README.md) for the current process. The original fixed Teach Me workflow is retained as a historical example in [docs/archive/workflows](archive/workflows/), not an active Actions workflow.
 
-The package is prepared locally until its files are uploaded to the shared repository. Verify download from the repository before reporting distribution complete.
+The reviewed source ZIP and checksum are already stored in the repository's downloads folder. Independent teammate access and use remain unverified.
