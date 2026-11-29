@@ -29,6 +29,8 @@ Repository popularity helps establish credibility but does not override security
 
 ## Shared skills and programs
 
+[Shared library index](downloads/index.json) · [One-time AI setup and simple commands](docs/SHARED-LIBRARY.md)
+
 - **Teach Me:** [reviewed skill and download](downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/), [usage guide](docs/TEACH-ME-GUIDE.md). Available for controlled team testing; independent teammate use and Claude compatibility are not yet verified.
 - **DeepTutor:** [program under review](scans/reviews/deeptutor/). Proceed with caution; not a cleared program download.
 - This repository is currently public. Read access is available; authenticated write access and organization ownership must be verified separately. Never submit private client data, secrets or confidential source.

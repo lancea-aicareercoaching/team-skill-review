@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "repository": "lancea-aicareercoaching/team-skill-review",
+  "entries": [
+    {
+      "id": "teach-me",
+      "name": "Teach Me",
+      "aliases": [
+        "teach me",
+        "teach-me"
+      ],
+      "kind": "skill",
+      "status": "reviewed_for_testing",
+      "source_commit": "10fcc17a274432a871b39fd4b4ec516ea9bf10bb",
+      "instruction_path": "downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/SKILL.md",
+      "instruction_blob": "cd7957564fbcff050917e606123ca8c6a78e2673",
+      "license_path": "downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/LICENSE",
+      "package_path": "downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/teach-me-10fcc17a.zip",
+      "review_path": "scans/results/scan-20261124-teachme-7c42e9a81f/result.json",
+      "team_rollout_verified": false
+    },
+    {
+      "id": "deeptutor",
+      "name": "DeepTutor",
+      "aliases": [
+        "deep tutor",
+        "deeptutor"
+      ],
+      "kind": "program",
+      "status": "blocked",
+      "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
+      "review_path": "scans/reviews/deeptutor/README.md",
+      "result_path": "scans/results/scan-20261129-deeptutor-f19c4e82b6/result.json",
+      "package_path": null
+    }
+  ]
+}
