@@ -10,7 +10,7 @@ Source file: `claude-plugins/manifest-dev-tools/skills/teach-me/SKILL.md`
 
 SkillSpector 2.12.0 static cloud scan: score 0/100, no findings, one file fully inspected, 100% configured coverage. AI analysis and dependency-content inspection were not enabled. No executable scripts were present. This is a bounded review for controlled testing, not a guarantee of safety or an owner-approved organization rollout.
 
-Original report: [teach-me-cloud-2026-11-21.json](../reports/teach-me-cloud-2026-11-21.json).
+Original report: [teach-me-cloud-2026-11-21.json](../archive/reports/raw/teach-me-cloud-2026-11-21.json).
 
 The skill requests a running Markdown learning checklist. Use a separate practice file and fictional or non-sensitive material for tests. Permission to install it is not permission to edit business authorities or unrelated files.
 
@@ -20,7 +20,7 @@ Open `downloads/teach-me-10fcc17a.zip` in this repository and use GitHub's downl
 
 The skill file is an unchanged copy of the reviewed upstream version. Its Git blob SHA is `cd7957564fbcff050917e606123ca8c6a78e2673`. Package SHA-256 hashes are in `downloads/teach-me-10fcc17a.sha256.txt`.
 
-The source folder is also available at [packages/teach-me](../packages/teach-me). Downloading the whole repository ZIP is not the same as downloading the skill package.
+The source folder is also available at [downloads/source/teach-me](../downloads/source/teach-me). Downloading the whole repository ZIP is not the same as downloading the skill package.
 
 ## ChatGPT: observed installation route
 

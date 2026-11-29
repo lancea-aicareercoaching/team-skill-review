@@ -3,7 +3,7 @@ name: Scan skill from chat
 on:
   push:
     branches: [main]
-    paths: ['.scan-requests/*.json']
+    paths: ['scans/skill-requests/*.json']
   workflow_dispatch:
     inputs:
       request_id:
@@ -46,7 +46,7 @@ jobs:
           SCAN_REPOSITORY_URL: ${{ inputs.repository_url }}
           SCAN_REF: ${{ inputs.ref }}
           SCAN_SKILL_PATH: ${{ inputs.skill_path }}
-        run: python3 scripts/chat_scan.py select
+        run: python3 scans/scripts/chat_scan.py select
       - name: Install pinned SkillSpector
         continue-on-error: true
         run: |
@@ -58,7 +58,7 @@ jobs:
         env:
           REQUEST_PATH: ${{ steps.request.outputs.request_path }}
           SOURCE_READ_TOKEN: ${{ github.token }}
-        run: python3 scripts/chat_scan.py scan "$REQUEST_PATH"
+        run: python3 scans/scripts/chat_scan.py scan "$REQUEST_PATH"
       - name: Preserve request result
         if: always() && steps.request.outcome == 'success'
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
@@ -89,11 +89,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REQUEST_ID: ${{ needs.scan.outputs.request_id }}
-        run: python3 scripts/chat_scan.py publish "chat-results/$REQUEST_ID"
+        run: python3 scans/scripts/chat_scan.py publish "chat-results/$REQUEST_ID"
       - name: Register exact-source skill result for team reuse
         if: success()
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
           REQUEST_ID: ${{ needs.scan.outputs.request_id }}
-        run: python3 scripts/skill_cache.py "chat-results/$REQUEST_ID"
+        run: python3 scans/scripts/skill_cache.py "chat-results/$REQUEST_ID"

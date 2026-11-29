@@ -18,7 +18,7 @@ spec = importlib.util.spec_from_file_location('chat_scan', ROOT / 'scripts/chat_
 worker = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(worker)
 GOOD = {'repository_url': 'https://github.com/example/skills'}
-CLEAN = json.loads((ROOT / 'reports/teach-me-cloud-2026-11-21.json').read_text())
+CLEAN = json.loads((ROOT.parent / 'archive/reports/raw/teach-me-cloud-2026-11-21.json').read_text())
 
 class ChatScanTests(unittest.TestCase):
     def test_accepts_root_url_and_normalizes_git_suffix(self):
@@ -37,8 +37,8 @@ class ChatScanTests(unittest.TestCase):
                 worker.validate_request(dict(GOOD, skill_path=path))
 
     def test_request_ids_are_bounded_relative_files(self):
-        self.assertEqual(worker.request_id('.scan-requests/test-12345.json'), 'test-12345')
-        for path in ('../test-12345.json', '.scan-requests/short.json', '.scan-requests/a/b.json', '.scan-requests/UPPERCASE.json'):
+        self.assertEqual(worker.request_id('scans/skill-requests/test-12345.json'), 'test-12345')
+        for path in ('../test-12345.json', 'scans/skill-requests/short.json', 'scans/skill-requests/a/b.json', 'scans/skill-requests/UPPERCASE.json'):
             with self.subTest(path=path), self.assertRaises(ValueError):
                 worker.request_id(path)
 
@@ -96,9 +96,9 @@ class ChatScanTests(unittest.TestCase):
             old = os.getcwd()
             try:
                 os.chdir(tmp)
-                Path('.scan-requests').mkdir()
-                Path('.scan-requests/test-12345.json').write_text('{}')
-                result = worker.run_request('.scan-requests/test-12345.json')
+                Path('scans/skill-requests').mkdir(parents=True)
+                Path('scans/skill-requests/test-12345.json').write_text('{}')
+                result = worker.run_request('scans/skill-requests/test-12345.json')
                 self.assertEqual(result['state'], 'scan_error')
                 self.assertEqual(result['request_id'], 'test-12345')
                 self.assertTrue(Path('chat-results/test-12345/result.json').is_file())
@@ -133,9 +133,9 @@ class ChatScanTests(unittest.TestCase):
             old = os.getcwd()
             try:
                 os.chdir(tmp)
-                Path('.scan-requests').mkdir()
-                Path('.scan-requests/test-12345.json').write_text(json.dumps(GOOD))
-                result = worker.run_request('.scan-requests/test-12345.json', api=api)
+                Path('scans/skill-requests').mkdir(parents=True)
+                Path('scans/skill-requests/test-12345.json').write_text(json.dumps(GOOD))
+                result = worker.run_request('scans/skill-requests/test-12345.json', api=api)
                 self.assertEqual(result['skillspector_state'], 'no_findings')
                 self.assertEqual(result['state'], 'no_findings')
                 self.assertFalse(result['antivirus_included'])
@@ -149,9 +149,9 @@ class ChatScanTests(unittest.TestCase):
             old = os.getcwd()
             try:
                 os.chdir(tmp)
-                Path('.scan-requests').mkdir()
-                Path('.scan-requests/test-12345.json').write_text(json.dumps(GOOD))
-                result = worker.run_request('.scan-requests/test-12345.json', api=lambda _: {'private': True})
+                Path('scans/skill-requests').mkdir(parents=True)
+                Path('scans/skill-requests/test-12345.json').write_text(json.dumps(GOOD))
+                result = worker.run_request('scans/skill-requests/test-12345.json', api=lambda _: {'private': True})
                 self.assertEqual(result['state'], 'scan_error')
                 self.assertIn('public candidate', result['error'])
             finally:

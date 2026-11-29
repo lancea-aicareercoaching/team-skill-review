@@ -10,10 +10,10 @@ ID=re.compile(r"[a-z0-9][a-z0-9-]{7,63}$")
 PART=re.compile(r"[A-Za-z0-9_.-]{1,100}$")
 def request_file():
     changed=subprocess.check_output(["git","diff-tree","--no-commit-id","--name-only","--diff-filter=A","-r",os.environ["GITHUB_SHA"]],text=True).splitlines()
-    matched=[p for p in changed if p.startswith(".program-requests/") and p.endswith(".json")]
+    matched=[p for p in changed if p.startswith("scans/program-requests/") and p.endswith(".json")]
     if len(matched)!=1: raise ValueError("Exactly one new program request file required")
     path=pathlib.PurePosixPath(matched[0])
-    if path.parent!=pathlib.PurePosixPath(".program-requests") or not ID.fullmatch(path.stem):
+    if path.parent!=pathlib.PurePosixPath("scans/program-requests") or not ID.fullmatch(path.stem):
         raise ValueError("Invalid request ID")
     return matched[0],path.stem
 
@@ -127,7 +127,7 @@ def summarize():
     summary={key:report[key] for key in ["schema_version","target_kind","request_id","repository_url","source_commit","scan_mode","state","codeql","osv","antivirus_included","review_required","publication_approved"]}
     summary["embedded_skills"]={"status":embedded.get("status"),"discovered_count":embedded.get("discovered_count"),"selected_count":embedded.get("selected_count"),"findings":sum(v.get("findings") or 0 for v in embedded.get("results",[]))}
     summary["pipeline_version"]=PROGRAM_PIPELINE
-    summary["report_path"]=f".scan-results/{rid}/report.json"
+    summary["report_path"]=f"scans/results/{rid}/report.json"
     summary["run_url"]=os.getenv("GITHUB_SERVER_URL","https://github.com")+"/"+os.getenv("GITHUB_REPOSITORY","lancea-aicareercoaching/team-skill-review")+"/actions/runs/"+os.getenv("GITHUB_RUN_ID","")
     report["run_url"] = summary["run_url"]
     (folder/"result.json").write_text(json.dumps(summary,indent=2)+"\n")
