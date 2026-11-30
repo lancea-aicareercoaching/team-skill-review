@@ -2,8 +2,8 @@
   "repository_url": "https://github.com/HKUDS/DeepTutor",
   "source_commit": "122cd9846e692fe8e5637815a626e906d4f7dc9c",
   "pipeline_version": "program-v4",
-  "request_id": "scan-20261129-deeptutor-f19c4e82b6",
+  "request_id": "scan-20261130-deeptutor-c4f8a19e72",
   "antivirus_included": false,
-  "result_path": ".scan-results/scan-20261129-deeptutor-f19c4e82b6/result.json",
-  "report_path": ".scan-results/scan-20261129-deeptutor-f19c4e82b6/report.json"
+  "result_path": "scans/results/scan-20261130-deeptutor-c4f8a19e72/result.json",
+  "report_path": "scans/results/scan-20261130-deeptutor-c4f8a19e72/report.json"
 }
