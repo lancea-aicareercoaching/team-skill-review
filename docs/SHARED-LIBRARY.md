@@ -25,3 +25,7 @@ After an eligible review and explicit authorization for the exact files, version
 ## Functional distribution (v1.2.0)
 
 Apply [program packaging requirements](PROGRAM-PACKAGING.md) before publishing software. Keep scan evidence separate from complete functional packages. Do not create a download entry for blocked software. No new automation or marketplace is required.
+
+## Request publication
+
+Authorized users may request adding a reviewed skill or program. For eligible AI skills and programs, verify the exact package, applicable clearance and explicit publication authorization, then store the complete package and update the index. For software caution outcomes, offer request publication or decline and follow [manual program approval](MANUAL-PROGRAM-APPROVAL.md). A request is not clearance; do not bypass existing gates. No changes to AI skill eligibility. Do not automatically execute or install programs.

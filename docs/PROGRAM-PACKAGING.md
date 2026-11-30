@@ -1,6 +1,6 @@
 # Functional program distribution (Skill Scanner V1 v1.2.0)
 
-Publish only an exact reviewed revision with recorded clearance, permitted backend eligibility and explicit approval. A completed scan alone does not authorize distribution.
+Publish only an exact reviewed revision with recorded clearance, permitted backend eligibility and explicit approval. A completed scan alone does not authorize distribution. For caution outcomes, offer the user the choice to request publication or decline. Follow [manual program approval](MANUAL-PROGRAM-APPROVAL.md); this process does not itself override existing publication gates.
 
 ## Package layout
 
