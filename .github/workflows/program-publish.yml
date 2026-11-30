@@ -83,8 +83,13 @@ jobs:
           evidence = result.get('distribution_verification', {})
           if evidence.get('source_commit') != sha or evidence.get('repository','').lower() != (owner+'/'+repo).lower() or evidence.get('scan_id') != scan:
               raise SystemExit('Missing matching scan-stage distribution evidence')
-          if evidence.get('status') != 'verified' or evidence.get('redistribution_allowed') is not True:
-              raise SystemExit('Scan-stage distribution review not cleared; do not repeat vulnerability scans')
+          decision = evidence.get('distribution_decision') or json.loads((folder / 'distribution-decision.json').read_text())
+          if evidence.get('status') != 'screened_no_pattern_matches' or evidence.get('flags') != [] or decision.get('status') != 'advisory_eligible' or decision.get('policy') != 'bounded-advisory-v1' or decision.get('license') != 'Apache-2.0' or decision.get('license_blob') != 'ae1dbfc5e74c6c9ebb3e46ea9ea8dde8a4a04ed8':
+              raise SystemExit('Advisory distribution decision not supported')
+          if 'distribution_decision' not in evidence and (decision.get('scan_id') != scan or decision.get('source_commit') != sha or decision.get('archive_sha256') != evidence.get('archive_sha256')):
+              raise SystemExit('Separate distribution decision identity mismatch')
+          if json.loads(report.read_text()).get('distribution_verification') != evidence:
+              raise SystemExit('Report distribution evidence mismatch')
           out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'program-publication'
           out.mkdir()
           # Acquire without passing the shared repository write token upstream.
@@ -98,6 +103,9 @@ jobs:
                   raise SystemExit('Unexpected archive root')
               if not any(re.fullmatch(r'[^/]+/(LICENSE|LICENCE|COPYING)([.][^/]*)?',n,re.I) for n in names):
                   raise SystemExit('Missing top-level license')
+              license_bytes = z.read(next(n for n in names if re.fullmatch(r'[^/]+/LICENSE',n)))
+              if hashlib.sha1(b'blob '+str(len(license_bytes)).encode()+bytes([0])+license_bytes).hexdigest() != decision['license_blob']:
+                  raise SystemExit('License text differs from reviewed text')
               if z.testzip() is not None:
                   raise SystemExit('Archive integrity failure')
           digest = hashlib.file_digest((out/'source.zip').open('rb'),'sha256').hexdigest()
@@ -105,6 +113,8 @@ jobs:
               raise SystemExit('Archive differs from scan-stage verified archive')
           tag = 'advisory-' + owner.lower() + '-' + repo.lower() + '-' + sha
           metadata = {'status':'unapproved_source','scan_id':scan,'repository_url':url,'source_commit':sha,'sha256':digest,'report_path':str(report),'raw_advisory':result.get('advisory'),'deployment_eligibility':result.get('deployment_eligibility'),'run_url':result.get('run_url'),'archive_name':'source.zip','release_tag':tag}
+          metadata['distribution_decision'] = decision
+          metadata['distribution_limitations'] = evidence['limitations']
           (out/'metadata.json').write_text(json.dumps(metadata,indent=2))
           (out/'SHA256SUMS.txt').write_text(digest+'  source.zip'+chr(10))
           (out/'README.md').write_text('UNAPPROVED SOURCE - security findings or limitations may remain. Not an installer or company installation approval. Isolated evaluation only; no sensitive data or production credentials. Original scan: https://github.com/'+os.environ['GITHUB_REPOSITORY']+'/blob/main/'+str(report)+chr(10)+'Source: '+url+'/commit/'+sha+chr(10))
