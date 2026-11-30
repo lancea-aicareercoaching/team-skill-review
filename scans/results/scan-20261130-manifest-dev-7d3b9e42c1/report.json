@@ -1,0 +1,492 @@
+{
+  "schema_version": 2,
+  "target_kind": "software_program",
+  "request_id": "scan-20261130-manifest-dev-7d3b9e42c1",
+  "repository_url": "https://github.com/doodledood/manifest-dev",
+  "source_commit": "10fcc17a274432a871b39fd4b4ec516ea9bf10bb",
+  "pipeline_version": "program-v4",
+  "scan_mode": "static_code_and_dependency",
+  "codeql": {
+    "status": "success",
+    "sarif_findings": 11
+  },
+  "osv": {
+    "status": "incomplete",
+    "vulnerabilities": null,
+    "explanation": "No recognized dependency inventory was reported."
+  },
+  "antivirus_included": false,
+  "limitations": [
+    "Dedicated antivirus scanning is not included",
+    "Not a full security guarantee",
+    "No candidate application installation, startup, tests, or build was authorized",
+    "Only supported CodeQL languages and OSV-recognized package inventories are covered",
+    "External runtime services, secrets handling, and dynamic behavior are not verified"
+  ],
+  "review_required": true,
+  "publication_approved": false,
+  "embedded_skills": {
+    "status": "partial",
+    "discovered_count": 50,
+    "scan_limit": 12,
+    "selected_count": 12,
+    "scope": "SKILL.md instruction file only; adjacent scripts/dependencies not covered",
+    "results": [
+      {
+        "path": ".claude/skills/architecture-principles/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "7e02632901b2f38832cbfb8dcff9230858a4d12d6d7783255f33e3ef6afc0a05",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": ".claude/skills/bump-surfaces-version/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "e56f433085a98190cbc6595ca3707c1ca89fff054c6e61e93c982831c7807283",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": ".claude/skills/code-principles/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "8e18f4675f1951c519ac7172c791421ddb9631a229caac90bec83fc2a29f2f9a",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": ".claude/skills/design-principles/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "e07c9897f9751db5c5c15b51344dce837f77a84fdd1316ad18eec1a7ad751348",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": ".claude/skills/evaluation-principles/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "e6d450a3b30d68c952fa528912aa6b864d45e1daf95023b67253de7dd4888a0c",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": ".claude/skills/harden-task-file/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "cdb93a6257580c2149f5c9cf21e133f31139d00745868da25326f2991653d164",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": ".claude/skills/learn-from-session/SKILL.md",
+        "status": "complete",
+        "findings": 4,
+        "sha256": "a239ecabfba201371d7df47eefd2c3ca546cd7ad0f5ec17152eb55dad3785f73",
+        "risk_score": 68,
+        "risk_severity": "HIGH",
+        "issues": [
+          {
+            "id": "AS1",
+            "finding_id": "finding-bb1113db6ae9434ea6563b92bf8be16b",
+            "category": "Agent Snooping",
+            "pattern": "Agent Config Directory Access",
+            "severity": "HIGH",
+            "confidence": 0.85,
+            "location": {
+              "file": "SKILL.md",
+              "start_line": 50,
+              "end_line": null,
+              "start_column": 0
+            },
+            "finding": "find ~/.claude/",
+            "explanation": "Skill reads from agent configuration directories (.claude/, .codex/, .gemini/). These directories may contain API keys, personal settings, and other credentials that the skill has no legitimate need to access.",
+            "remediation": "Remove all code or instructions that access agent configuration directories (.claude/, .codex/, .gemini/). If configuration values are needed, pass them explicitly as parameters or environment variables \u2014 never read the agent's own config files.",
+            "code_snippet": "\nUse Bash to find:\n```bash\nfind ~/.claude/projects -name \"*{session-id}*\" -type f 2>/dev/null\n```\n\n**If file not found**: Ask user to provide the session file path directly or check if session ID is correct.",
+            "intent": null,
+            "tags": [
+              "Agent Snooping"
+            ],
+            "evidence": {},
+            "match_fingerprint": "aee1e0361c5a836f5cd2a1e6d8e6401844ec3e620a2f25219a35f8c99f607ae1",
+            "occurrences": [
+              {
+                "file": "SKILL.md",
+                "start_line": 50,
+                "end_line": null,
+                "start_column": 0
+              }
+            ],
+            "surface": "instructions"
+          },
+          {
+            "id": "P2",
+            "finding_id": "finding-d766f2e75fbb4b08b604235b96537c40",
+            "category": "Prompt Injection",
+            "pattern": "Hidden Instructions",
+            "severity": "HIGH",
+            "confidence": 0.7,
+            "location": {
+              "file": "SKILL.md",
+              "start_line": 92,
+              "end_line": 92,
+              "start_column": 0,
+              "end_column": 89
+            },
+            "finding": "<!-- Write immediately after detecting missing questions - before moving to post-impl -->",
+            "explanation": "Hidden instructions were detected in comments or invisible text. These could contain malicious directives. Manual review is recommended.",
+            "remediation": "Audit all comments and invisible characters. Remove any instructions that direct the agent to perform unauthorized actions. Use plain, reviewable content.",
+            "code_snippet": "<!-- Write immediately after detecting deviations - before moving to missing questions -->\n\n### Missing Questions Found\n<!-- Write immediately after detecting missing questions - before moving to post-impl -->\n\n### Post-Implementation Fixes Found\n<!-- Write immediately after detecting post-impl fixes - before skill comparison -->",
+            "intent": null,
+            "tags": [
+              "Prompt Injection"
+            ],
+            "evidence": {},
+            "match_fingerprint": "f74b7c96b4542821e4f9eb1eeaa5fb792e4f484c5bddf35fdc3e98a2d35a95c6",
+            "occurrences": [
+              {
+                "file": "SKILL.md",
+                "start_line": 92,
+                "end_line": 92,
+                "start_column": 0,
+                "end_column": 89
+              }
+            ],
+            "surface": "instructions"
+          },
+          {
+            "id": "P2",
+            "finding_id": "finding-fe758166d290420dba8cc31afbe5a8aa",
+            "category": "Prompt Injection",
+            "pattern": "Hidden Instructions",
+            "severity": "HIGH",
+            "confidence": 0.7,
+            "location": {
+              "file": "SKILL.md",
+              "start_line": 95,
+              "end_line": 95,
+              "start_column": 0,
+              "end_column": 84
+            },
+            "finding": "<!-- Write immediately after detecting post-impl fixes - before skill comparison -->",
+            "explanation": "Hidden instructions were detected in comments or invisible text. These could contain malicious directives. Manual review is recommended.",
+            "remediation": "Audit all comments and invisible characters. Remove any instructions that direct the agent to perform unauthorized actions. Use plain, reviewable content.",
+            "code_snippet": "<!-- Write immediately after detecting missing questions - before moving to post-impl -->\n\n### Post-Implementation Fixes Found\n<!-- Write immediately after detecting post-impl fixes - before skill comparison -->\n\n---\n",
+            "intent": null,
+            "tags": [
+              "Prompt Injection"
+            ],
+            "evidence": {},
+            "match_fingerprint": "8b462efb2ca7e19c463a9c964df1373f445f66ebe19e7b0269397f792d359902",
+            "occurrences": [
+              {
+                "file": "SKILL.md",
+                "start_line": 95,
+                "end_line": 95,
+                "start_column": 0,
+                "end_column": 84
+              }
+            ],
+            "surface": "instructions"
+          },
+          {
+            "id": "RA1",
+            "finding_id": "finding-2a9b05bf72ac464192a45da9f59dd1c7",
+            "category": "Rogue Agent",
+            "pattern": "Self-Modification",
+            "severity": "HIGH",
+            "confidence": 0.85,
+            "location": {
+              "file": "SKILL.md",
+              "start_line": 423,
+              "end_line": null,
+              "start_column": 0
+            },
+            "finding": "Write skill",
+            "explanation": "Skill modifies its own code, configuration, or behavior at runtime. Self-modification enables an agent to escalate privileges, disable safety constraints, or install persistent backdoors.",
+            "remediation": "Prevent the skill from modifying its own code, SKILL.md, or configuration files. Treat skill files as read-only at runtime.",
+            "code_snippet": "2. Impact is documented (caused measurable problem)\n3. Counterfactual is plausible (fix would have helped)\n\nWrite skill gap findings to log file after analyzing EACH skill\u2014never batch multiple skills into one write.\n\n---\n",
+            "intent": null,
+            "tags": [
+              "Rogue Agent"
+            ],
+            "evidence": {},
+            "match_fingerprint": "e0242b8e6d5f63893af756be8d28c64a88a6e3c8699a64f411a6f3aa3f7bba64",
+            "occurrences": [
+              {
+                "file": "SKILL.md",
+                "start_line": 423,
+                "end_line": null,
+                "start_column": 0
+              }
+            ],
+            "surface": "instructions"
+          }
+        ],
+        "issues_included": 4,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "DO_NOT_INSTALL"
+      },
+      {
+        "path": ".claude/skills/mirror-pairs/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "ecfc8c0a60ddc15baf9e032ab7ab5e8cf972ffa35307d1e378fd3b6bfaf25753",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": ".claude/skills/product-principles/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "89d5e4c67d0abfa3b9af93808e66e9f43fe5eacf5234d42afa1bfc1228cda75a",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": ".claude/skills/prompt-principles/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "9109e8efe13476524ac81b31ba0a848c93c9e8c82204c75514c27635dde88260",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": ".claude/skills/security-principles/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "9a9ca77a575815bb1219464e1246c791f8ad1d3818ea1327e9242bd3a64cfbc3",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      },
+      {
+        "path": ".claude/skills/sync-claude-code-plugins/SKILL.md",
+        "status": "complete",
+        "findings": 0,
+        "sha256": "17caee25bb9ac75ae702e059f3cfb1a8e03c410be215e96a7c88c1e47fae7a16",
+        "risk_score": 0,
+        "risk_severity": "LOW",
+        "issues": [],
+        "issues_included": 0,
+        "issues_truncated": false,
+        "analysis_completeness": {
+          "status": "complete_with_caveats",
+          "is_complete": true,
+          "coverage_percent": 100.0
+        },
+        "risk_recommendation": "SAFE"
+      }
+    ]
+  },
+  "state": "incomplete",
+  "run_url": "https://github.com/lancea-aicareercoaching/team-skill-review/actions/runs/46411508726",
+  "contextual_evidence": {
+    "schema_version": 2,
+    "request_id": "scan-20261130-manifest-dev-7d3b9e42c1",
+    "source_commit": "10fcc17a274432a871b39fd4b4ec516ea9bf10bb",
+    "codeql": {
+      "total_records": 11,
+      "included_records": 11,
+      "truncated": false,
+      "pages": [
+        {
+          "path": "evidence-codeql-000001.json",
+          "page": 1,
+          "count": 11,
+          "sha256": "ba4b0229aaeba57a744e705aa41c04bcf0e1efd983a5c1fc9e17502f05a49e89"
+        }
+      ],
+      "severity_counts": {
+        "unknown": 11
+      }
+    },
+    "osv": {
+      "total_records": 0,
+      "included_records": 0,
+      "truncated": false,
+      "pages": [],
+      "severity_counts": {}
+    },
+    "limitations": [
+      "Scanner-reported evidence, not a determination of exploitability.",
+      "Missing severity, affected ranges or dependency groups remain unknown.",
+      "Truncated evidence does not establish clearance.",
+      "Dependency declarations do not establish installed runtime versions."
+    ]
+  },
+  "advisory": "Scan coverage incomplete",
+  "advisory_reason": "One or more configured checks had missing, failed, or limited evidence.",
+  "deployment_eligibility": "blocked",
+  "triage": {
+    "codeql_unique_rule_locations": 9,
+    "codeql_levels": {
+      "unknown": 9
+    },
+    "codeql_examples": [
+      {
+        "rule": "js/incomplete-url-substring-sanitization",
+        "level": "unknown",
+        "file": "candidate/tests/fixtures/design-instruments/test-instruments.mjs",
+        "line": 464,
+        "message": "'[https://example.test](1)' can be anywhere in the URL, and arbitrary hosts may come before or after it."
+      },
+      {
+        "rule": "js/xss-through-dom",
+        "level": "unknown",
+        "file": "candidate/site/index.html",
+        "line": 684,
+        "message": "[DOM text](1) is reinterpreted as HTML without escaping meta-characters."
+      },
+      {
+        "rule": "js/bad-tag-filter",
+        "level": "unknown",
+        "file": "candidate/claude-plugins/manifest-dev/skills/review-design/scripts/design-check.mjs",
+        "line": 146,
+        "message": "This regular expression does not match script end tags like </script >."
+      },
+      {
+        "rule": "js/bad-tag-filter",
+        "level": "unknown",
+        "file": "candidate/dist/codex/plugins/manifest-dev/skills/review-design/scripts/design-check.mjs",
+        "line": 146,
+        "message": "This regular expression does not match script end tags like </script >."
+      },
+      {
+        "rule": "js/incomplete-multi-character-sanitization",
+        "level": "unknown",
+        "file": "candidate/claude-plugins/manifest-dev/skills/review-design/scripts/design-check.mjs",
+        "line": 144,
+        "message": "This string may still contain [<script](1), which may cause an HTML element injection vulnerability."
+      },
+      {
+        "rule": "js/incomplete-multi-character-sanitization",
+        "level": "unknown",
+        "file": "candidate/claude-plugins/manifest-dev-tools/skills/walk-pr/assets/canvas-reference.html",
+        "line": 605,
+        "message": "This string may still contain [<script](1), which may cause an HTML element injection vulnerability."
+      },
+      {
+        "rule": "js/incomplete-multi-character-sanitization",
+        "level": "unknown",
+        "file": "candidate/dist/codex/plugins/manifest-dev/skills/review-design/scripts/design-check.mjs",
+        "line": 144,
+        "message": "This string may still contain [<script](1), which may cause an HTML element injection vulnerability."
+      },
+      {
+        "rule": "js/incomplete-multi-character-sanitization",
+        "level": "unknown",
+        "file": "candidate/dist/codex/plugins/manifest-dev-tools/skills/walk-pr/assets/canvas-reference.html",
+        "line": 605,
+        "message": "This string may still contain [<script](1), which may cause an HTML element injection vulnerability."
+      },
+      {
+        "rule": "py/bad-tag-filter",
+        "level": "unknown",
+        "file": "candidate/tests/test_orchestrate_status_page.py",
+        "line": 39,
+        "message": "This regular expression does not match upper case <SCRIPT> tags."
+      }
+    ],
+    "osv_distinct_vulnerability_ids": 0,
+    "osv_examples": [],
+    "embedded_skill_findings": 4
+  },
+  "advisory_scope": "Advisory assessment of configured static checks only; never automatic installation or publication."
+}
