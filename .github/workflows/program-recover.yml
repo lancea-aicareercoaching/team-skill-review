@@ -1,0 +1,102 @@
+name: Restore existing program report
+on:
+  push:
+    branches: [main]
+    paths: ['scans/recovery-requests/*.json']
+  workflow_dispatch:
+    inputs:
+      scan_id:
+        required: true
+        type: string
+      run_id:
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: program-report-recovery
+  cancel-in-progress: false
+jobs:
+  restore:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+      INPUT_SCAN: ${{ inputs.scan_id }}
+      INPUT_RUN: ${{ inputs.run_id }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify original request and completed scan jobs
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess
+          def api(path):
+              return json.loads(subprocess.check_output(['gh','api',path],text=True))
+          repo=os.environ['GITHUB_REPOSITORY']
+          if os.environ['GITHUB_EVENT_NAME']=='push':
+              paths=subprocess.check_output(['git','diff-tree','--no-commit-id','--name-only','--diff-filter=A','-r',os.environ['GITHUB_SHA']],text=True).splitlines()
+              paths=[p for p in paths if re.fullmatch(r'scans/recovery-requests/[a-z0-9-]+[.]json',p)]
+              if len(paths)!=1: raise SystemExit('Expected one recovery request')
+              req=json.loads(pathlib.Path(paths[0]).read_text())
+              scan,run=req['scan_id'],str(req['run_id'])
+          else:
+              scan,run=os.environ['INPUT_SCAN'],os.environ['INPUT_RUN']
+          if not re.fullmatch(r'scan-[a-z0-9-]{8,60}',scan) or not re.fullmatch(r'[0-9]+',run):
+              raise SystemExit('Invalid recovery identity')
+          info=api(f'repos/{repo}/actions/runs/{run}')
+          if info['path']!='.github/workflows/program-scan.yml' or info['status']!='completed' or info['head_branch']!='main':
+              raise SystemExit('Not a completed main program scan')
+          original=json.loads(subprocess.check_output(['git','show',f"{info['head_sha']}:scans/program-requests/{scan}.json"],text=True))
+          current=json.loads(pathlib.Path(f'scans/program-requests/{scan}.json').read_text())
+          if original!=current: raise SystemExit('Request changed')
+          if info['event']=='push':
+              changed=subprocess.check_output(['git','diff-tree','--no-commit-id','--name-only','--diff-filter=A','-r',info['head_sha']],text=True).splitlines()
+              if f'scans/program-requests/{scan}.json' not in changed: raise SystemExit('Run does not belong to request')
+          else: raise SystemExit('Recovery currently supports push-triggered scans only')
+          jobs=api(f'repos/{repo}/actions/runs/{run}/jobs?per_page=100')['jobs']
+          for name in ('prepare','codeql','osv','embedded_skills','aggregate'):
+              if not any(j['name']==name and j['conclusion']=='success' for j in jobs): raise SystemExit('Incomplete original job: '+name)
+          artifacts=api(f'repos/{repo}/actions/runs/{run}/artifacts?per_page=100')['artifacts']
+          matches=[a for a in artifacts if a['name']==f'program-final-{run}' and not a['expired']]
+          if len(matches)!=1 or not matches[0].get('digest','').startswith('sha256:'): raise SystemExit('Missing unique digested artifact')
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write(f'SCAN_ID={scan}\nORIGINAL_RUN={run}\nARTIFACT_ID={matches[0]["id"]}\nARTIFACT_DIGEST={matches[0]["digest"][7:]}\n')
+          PY
+      - name: Download original artifact and verify bytes
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$ARTIFACT_ID/zip" > "$RUNNER_TEMP/original.zip"
+          echo "$ARTIFACT_DIGEST  $RUNNER_TEMP/original.zip" | sha256sum -c -
+      - name: Restore only verified report files
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, zipfile
+          scan=os.environ['SCAN_ID']
+          dest=pathlib.Path('program-results')/scan
+          dest.mkdir(parents=True,exist_ok=True)
+          with zipfile.ZipFile(pathlib.Path(os.environ['RUNNER_TEMP'])/'original.zip') as z:
+              seen=set()
+              for i in z.infolist():
+                  name=i.filename
+                  if not re.fullmatch(r'(result[.]json|report[.]json|decision[.]md|distribution[.]json|evidence-(codeql|osv)-[0-9]{6}[.]json)',name): continue
+                  if name in seen or i.file_size>20000000: raise SystemExit('Unsafe duplicate or oversized report file')
+                  seen.add(name)
+                  payload=z.read(i)
+                  if name in ('result.json','report.json'):
+                      # Repair only the exact previously committed serialization defect.
+                      if payload.endswith(b'}'+bytes([92])+b'u005cn'):
+                          payload=payload[:-7]+bytes([10])
+                      json.loads(payload)
+                  (dest/name).write_bytes(payload)
+          result=json.loads((dest/'result.json').read_text())
+          report=json.loads((dest/'report.json').read_text())
+          req=json.loads(pathlib.Path(f'scans/program-requests/{scan}.json').read_text())
+          if result['request_id']!=scan or result['repository_url']!=req['repository_url'] or result['source_commit']!=req['ref'] or result['target_kind']!='software_program' or result.get('run_url')!=f"https://github.com/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['ORIGINAL_RUN']}":
+              raise SystemExit('Recovered result identity mismatch')
+          if report.get('distribution_verification')!=result.get('distribution_verification'):
+              raise SystemExit('Distribution evidence mismatch')
+          PY
+          python3 scans/scripts/chat_scan.py publish "program-results/$SCAN_ID"
