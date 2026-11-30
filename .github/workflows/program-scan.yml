@@ -264,7 +264,7 @@ jobs:
               f=p/name
               data=json.loads(f.read_text())
               data['distribution_verification']=evidence
-              f.write_text(json.dumps(data,indent=2)+'\u005cn')
+              f.write_text(json.dumps(data,indent=2)+chr(10))
           PY
       - name: Preserve combined report
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
