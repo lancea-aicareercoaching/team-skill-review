@@ -1,0 +1,96 @@
+name: Publish reviewed program source
+on:
+  workflow_dispatch:
+    inputs:
+      scan_id:
+        description: Existing terminal software scan ID
+        required: true
+        type: string
+      source_commit:
+        description: Exact scanned commit SHA
+        required: true
+        type: string
+      public_distribution_authorized:
+        description: Confirm redistribution rights, exact source review for secrets and known malicious payloads, and public distribution authorization
+        required: true
+        type: boolean
+        default: false
+permissions:
+  contents: write
+concurrency:
+  group: program-source-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && inputs.public_distribution_authorized
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SCAN_ID: ${{ inputs.scan_id }}
+      SOURCE_COMMIT: ${{ inputs.source_commit }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate recorded scan and prepare source archive
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json, os, re, pathlib, subprocess, hashlib, zipfile
+          scan = os.environ['SCAN_ID']
+          sha = os.environ['SOURCE_COMMIT']
+          if not re.fullmatch(r'scan-[a-z0-9-]{8,60}', scan) or not re.fullmatch(r'[0-9a-f]{40}', sha):
+              raise SystemExit('Invalid scan identity')
+          folder = pathlib.Path('scans/results') / scan
+          result = json.loads((folder / 'result.json').read_text())
+          if result.get('request_id') != scan or result.get('source_commit') != sha or result.get('target_kind') != 'software_program':
+              raise SystemExit('Scan identity mismatch')
+          if result.get('state') not in ('no_findings','needs_review','incomplete'):
+              raise SystemExit('A terminal scan with usable source evidence is required')
+          report = folder / 'report.json'
+          if not report.is_file():
+              raise SystemExit('Missing scan report')
+          url = result['repository_url']
+          match = re.fullmatch(r'https://github.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)', url)
+          if not match or any(x in ('.','..') for x in match.groups()):
+              raise SystemExit('Invalid public source repository')
+          owner, repo = match.groups()
+          out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'program-publication'
+          out.mkdir()
+          # Acquire without passing the shared repository write token upstream.
+          env = {k:v for k,v in os.environ.items() if k not in ('GH_TOKEN','GITHUB_TOKEN')}
+          subprocess.run(['curl','--fail','--silent','--show-error','--location','--proto','=https','--proto-redir','=https','--max-time','300','--max-filesize','2000000000','--output',str(out/'source.zip'),f'https://codeload.github.com/{owner}/{repo}/zip/{sha}'],check=True,env=env)
+          with zipfile.ZipFile(out/'source.zip') as z:
+              names = z.namelist()
+              if not names or any(n.startswith('/') or '..' in n.split('/') or chr(92) in n for n in names):
+                  raise SystemExit('Invalid archive paths')
+              if len({n.split('/')[0] for n in names}) != 1:
+                  raise SystemExit('Unexpected archive root')
+              if not any(re.fullmatch(r'[^/]+/(LICENSE|LICENCE|COPYING)([.][^/]*)?',n,re.I) for n in names):
+                  raise SystemExit('Missing top-level license')
+              if z.testzip() is not None:
+                  raise SystemExit('Archive integrity failure')
+          digest = hashlib.file_digest((out/'source.zip').open('rb'),'sha256').hexdigest()
+          tag = 'advisory-' + owner.lower() + '-' + repo.lower() + '-' + sha
+          metadata = {'status':'unapproved_source','scan_id':scan,'repository_url':url,'source_commit':sha,'sha256':digest,'report_path':str(report),'raw_advisory':result.get('advisory'),'deployment_eligibility':result.get('deployment_eligibility'),'run_url':result.get('run_url'),'archive_name':'source.zip','release_tag':tag}
+          (out/'metadata.json').write_text(json.dumps(metadata,indent=2))
+          (out/'SHA256SUMS.txt').write_text(digest+'  source.zip'+chr(10))
+          (out/'README.md').write_text('UNAPPROVED SOURCE - security findings or limitations may remain. Not an installer or company installation approval. Isolated evaluation only; no sensitive data or production credentials. Original scan: https://github.com/'+os.environ['GITHUB_REPOSITORY']+'/blob/main/'+str(report)+chr(10)+'Source: '+url+'/commit/'+sha+chr(10))
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write('PUBLISH_TAG='+tag+chr(10)+'PUBLISH_DIR='+str(out)+chr(10))
+          PY
+      - name: Publish source release and verify downloaded bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$PUBLISH_TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; refusing overwrite"
+            exit 1
+          fi
+          gh release create "$PUBLISH_TAG" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "Unapproved source: $PUBLISH_TAG" --notes-file "$PUBLISH_DIR/README.md" "$PUBLISH_DIR/source.zip" "$PUBLISH_DIR/metadata.json" "$PUBLISH_DIR/SHA256SUMS.txt" "$PUBLISH_DIR/README.md"
+          mkdir "$PUBLISH_DIR/verify"
+          gh release download "$PUBLISH_TAG" --repo "$GITHUB_REPOSITORY" --pattern source.zip --dir "$PUBLISH_DIR/verify"
+          (cd "$PUBLISH_DIR/verify" && sha256sum -c ../SHA256SUMS.txt)
+          gh release edit "$PUBLISH_TAG" --repo "$GITHUB_REPOSITORY" --draft=false
+          gh release view "$PUBLISH_TAG" --repo "$GITHUB_REPOSITORY" --json url,assets,isDraft,isPrerelease >> "$GITHUB_STEP_SUMMARY"
