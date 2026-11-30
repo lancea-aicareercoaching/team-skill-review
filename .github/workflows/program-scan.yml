@@ -26,7 +26,7 @@ permissions:
 jobs:
   prepare:
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 12
     outputs:
       request_id: ${{ steps.request.outputs.request_id }}
       repository: ${{ steps.request.outputs.repository }}
@@ -45,6 +45,12 @@ jobs:
           SCAN_REPOSITORY_URL: ${{ inputs.repository_url }}
           SCAN_REF: ${{ inputs.ref }}
         run: python3 scans/scripts/program_scan.py validate
+      - name: Screen source distribution content before recommendation
+        env:
+          REQUEST_ID: ${{ steps.request.outputs.request_id }}
+          SOURCE_COMMIT: ${{ steps.request.outputs.source_commit }}
+          SOURCE_REPOSITORY: ${{ steps.request.outputs.repository }}
+        run: python3 scans/scripts/distribution_check.py
       - name: Transfer verified request to independent scan jobs
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
@@ -250,6 +256,16 @@ jobs:
         run: |
           python3 scans/scripts/program_scan.py summarize
           python3 scans/scripts/program_triage.py
+          python3 - <<'PY'
+          import os, pathlib, json
+          p=pathlib.Path('program-results')/os.environ['REQUEST_ID']
+          evidence=json.loads((p/'distribution.json').read_text())
+          for name in ('result.json','report.json'):
+              f=p/name
+              data=json.loads(f.read_text())
+              data['distribution_verification']=evidence
+              f.write_text(json.dumps(data,indent=2)+'\u005cn')
+          PY
       - name: Preserve combined report
         uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
         with:
