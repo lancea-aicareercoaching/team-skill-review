@@ -33,3 +33,7 @@ The exact scanned revision 122cd9846e692fe8e5637815a626e906d4f7dc9c remains bloc
 ## Publication continuation
 
 After user acknowledgment, follow the preparation and verification sequence in [manual program approval](MANUAL-PROGRAM-APPROVAL.md#continue-after-the-users-decision-v140). Complete available checks before returning a blocker. Eligibility, artifact integrity and explicit public distribution authorization remain required.
+
+## Cloud publisher migration
+
+Use GitHub Releases for verified source ZIP assets rather than transferring large archives through chat. Publication is explicitly user-authorized and independent of installation approval. Findings and incomplete coverage alone are warnings, not distribution blockers. Preserve source identity, license, integrity, public distribution authorization and checks for exposed secrets and known malicious payloads. Never execute candidate code. Keep the advisory index separate from approved packages. Do not claim the cloud route is operational until its workflow and an actual release asset have been verified.
