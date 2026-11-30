@@ -346,7 +346,18 @@ def publish(folder, api=github_api):
                 raise ValueError("Decision note too large")
             content.decode("utf-8")
         endpoint = f"/repos/{repo}/contents/scans/results/{rid}/{name}"
-        # Create only. Existing results must not silently be overwritten.
+        # Resume interrupted publication without changing immutable evidence.
+        try:
+            existing = api(endpoint + "?ref=main", token=token)
+        except ValueError as exc:
+            if "HTTP 404" not in str(exc):
+                raise
+        else:
+            expected_blob = hashlib.sha1(b"blob " + str(len(content)).encode() + b"\x00" + content).hexdigest()
+            if existing.get("sha") != expected_blob:
+                raise ValueError(f"Existing result differs from recovered evidence: {name}")
+            print(f"Already recorded identical evidence: {name}")
+            continue
         api(endpoint, token=token, method="PUT", data={"message": f"Record scan {rid}: {name}", "branch": "main",
                                                      "content": base64.b64encode(content).decode()})
     if status.get("target_kind") == "software_program":
