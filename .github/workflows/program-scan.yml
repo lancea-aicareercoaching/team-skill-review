@@ -78,7 +78,7 @@ jobs:
           python3 - <<'PY'
           import os, subprocess
           from pathlib import PurePosixPath
-          files = subprocess.check_output(["git", "-C", "candidate", "ls-files", "-z"]).decode("utf-8", "surrogateescape").split("\\0")
+          files = subprocess.check_output(["git", "-C", "candidate", "ls-files", "-z"]).decode("utf-8", "surrogateescape").split(chr(0))
           suffixes = {PurePosixPath(p).suffix.lower() for p in files if p}
           languages = []
           if suffixes & {".py", ".pyw"}:
@@ -86,7 +86,7 @@ jobs:
           if suffixes & {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"}:
               languages.append("javascript-typescript")
           with open(os.environ["GITHUB_OUTPUT"], "a") as out:
-              out.write("languages=" + ",".join(languages) + "\\n")
+              out.write("languages=" + ",".join(languages) + chr(10))
           PY
       - name: Initialize static CodeQL
         id: init
