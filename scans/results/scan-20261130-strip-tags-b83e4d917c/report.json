@@ -1,0 +1,74 @@
+{
+  "schema_version": 2,
+  "target_kind": "software_program",
+  "request_id": "scan-20261130-strip-tags-b83e4d917c",
+  "repository_url": "https://github.com/simonw/strip-tags",
+  "source_commit": "868072957a9502a741b1ca947a992a988f58dc2e",
+  "pipeline_version": "program-v4",
+  "scan_mode": "static_code_and_dependency",
+  "codeql": {
+    "status": "incomplete",
+    "sarif_findings": null
+  },
+  "osv": {
+    "status": "incomplete",
+    "vulnerabilities": null
+  },
+  "antivirus_included": false,
+  "limitations": [
+    "Dedicated antivirus scanning is not included",
+    "Not a full security guarantee",
+    "No candidate application installation, startup, tests, or build was authorized",
+    "Only supported CodeQL languages and OSV-recognized package inventories are covered",
+    "External runtime services, secrets handling, and dynamic behavior are not verified"
+  ],
+  "review_required": true,
+  "publication_approved": false,
+  "embedded_skills": {
+    "status": "none_found",
+    "discovered_count": 0,
+    "scan_limit": 12,
+    "selected_count": 0,
+    "scope": "SKILL.md instruction file only; adjacent scripts/dependencies not covered",
+    "results": []
+  },
+  "state": "incomplete",
+  "run_url": "https://github.com/lancea-aicareercoaching/team-skill-review/actions/runs/46433664904",
+  "contextual_evidence": {
+    "schema_version": 2,
+    "request_id": "scan-20261130-strip-tags-b83e4d917c",
+    "source_commit": "868072957a9502a741b1ca947a992a988f58dc2e",
+    "codeql": {
+      "total_records": 0,
+      "included_records": 0,
+      "truncated": false,
+      "pages": [],
+      "severity_counts": {}
+    },
+    "osv": {
+      "total_records": 0,
+      "included_records": 0,
+      "truncated": false,
+      "pages": [],
+      "severity_counts": {}
+    },
+    "limitations": [
+      "Scanner-reported evidence, not a determination of exploitability.",
+      "Missing severity, affected ranges or dependency groups remain unknown.",
+      "Truncated evidence does not establish clearance.",
+      "Dependency declarations do not establish installed runtime versions."
+    ]
+  },
+  "advisory": "Scan coverage incomplete",
+  "advisory_reason": "One or more configured checks had missing, failed, or limited evidence.",
+  "deployment_eligibility": "blocked",
+  "triage": {
+    "codeql_unique_rule_locations": 0,
+    "codeql_levels": {},
+    "codeql_examples": [],
+    "osv_distinct_vulnerability_ids": 0,
+    "osv_examples": [],
+    "embedded_skill_findings": 0
+  },
+  "advisory_scope": "Advisory assessment of configured static checks only; never automatic installation or publication."
+}
