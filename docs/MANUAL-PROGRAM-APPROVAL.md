@@ -33,3 +33,11 @@ Apply to every software program and exact immutable source revision, not AI skil
 - Publication gate status (separate):
 
 Store only non-sensitive decision summaries in this public repository; keep confidential approval evidence in an authorized internal location. Pending decisions are not download authorization. DeepTutor's existing blocked status is unchanged. No exception has been approved by this document.
+
+## Continue after the user's decision (v1.4.0)
+
+A recorded acknowledgment is an intermediate step, not a completed publication. In the same turn, perform all available read-only checks: resolve exact source and scan identity, inspect upstream license and notices, inventory required files, check archive/release provenance and redistribution rights, evaluate remaining material findings, and determine supported upload methods. Do not execute candidate code. Prepare an artifact manifest and compute hashes when exact bytes are available. Consolidate any genuinely missing user decisions into one request, including public distribution scope (this repository is public) and expiry. Do not ask again for information already recorded.
+
+The automated scan verdict is immutable. A separate manual publication determination may recognize evidence-supported false positives or verified nonblocking residual risks, but must not waive confirmed serious applicable risks, missing required checks, material unresolved risk, unverified artifacts or redistribution restrictions. A bounded configured scan's scope must be stated accurately. A manual risk acknowledgment alone is not a publication determination. Where a blocked backend result cannot be reconciled with the applicable gate, do not publish; report the exact unmet condition and completed preparation. Do not claim an exception is enabled by documentation alone.
+
+For eligible packages, obtain explicit authorization for exact files and public destination, then actually upload the complete versioned package, update the index in a guarded commit, verify readback and provide the download link and setup instructions. Do not stop after saving an approval record. If upload is unsupported or fails, report the specific tool limitation and any verified prepared artifacts. No new scanning or automated installation.

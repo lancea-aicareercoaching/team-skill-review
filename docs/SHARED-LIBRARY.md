@@ -29,3 +29,5 @@ Apply [program packaging requirements](PROGRAM-PACKAGING.md) before publishing s
 ## Request publication
 
 Authorized users may request adding a reviewed skill or program. For eligible AI skills and programs, verify the exact package, applicable clearance and explicit publication authorization, then store the complete package and update the index. For software caution outcomes, offer request publication or decline and follow [manual program approval](MANUAL-PROGRAM-APPROVAL.md). A request is not clearance; do not bypass existing gates. No changes to AI skill eligibility. Do not automatically execute or install programs.
+
+For a publication request, continue through available package verification and actual upload when eligible; an approval record alone is not a package. Follow the manual approval continuation process for programs.

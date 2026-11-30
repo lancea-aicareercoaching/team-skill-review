@@ -17,3 +17,7 @@ Update downloads/index.json atomically with the verified package; retain existin
 ## Current DeepTutor status
 
 The exact scanned revision 122cd9846e692fe8e5637815a626e906d4f7dc9c remains blocked for publication. The [review](../scans/reviews/deeptutor/) is evidence only, not an application. No source or installers have been distributed. Once cleared, prepare a versioned package following the rules above. The official upstream README advertises desktop installers, but the source scan did not verify those binaries or runtime dependencies. No substitute latest-version package is permitted.
+
+## Publication continuation
+
+After user acknowledgment, follow the preparation and verification sequence in [manual program approval](MANUAL-PROGRAM-APPROVAL.md#continue-after-the-users-decision-v140). Complete available checks before returning a blocker. Eligibility, artifact integrity and explicit public distribution authorization remain required.
