@@ -14,7 +14,7 @@ on:
         required: true
         type: string
       public_distribution_authorized:
-        description: Confirm redistribution rights, exact source review for secrets and known malicious payloads, and public distribution authorization
+        description: Confirm public distribution authorization; source evidence is read from the scan
         required: true
         type: boolean
         default: false
@@ -49,8 +49,8 @@ jobs:
           if len(paths)!=1:
               raise SystemExit('Expected exactly one new publication request')
           req=json.loads(pathlib.Path(paths[0]).read_text())
-          if req.get('public_distribution_authorized') is not True or req.get('redistribution_and_content_verified') is not True:
-              raise SystemExit('Missing authorization or source distribution verification')
+          if req.get('public_distribution_authorized') is not True:
+              raise SystemExit('Missing publication authorization')
           scan,sha=req['scan_id'],req['source_commit']
           if not re.fullmatch(r'scan-[a-z0-9-]{8,60}',scan) or not re.fullmatch(r'[0-9a-f]{40}',sha):
               raise SystemExit('Invalid scan identity')
@@ -80,6 +80,11 @@ jobs:
           if not match or any(x in ('.','..') for x in match.groups()):
               raise SystemExit('Invalid public source repository')
           owner, repo = match.groups()
+          evidence = result.get('distribution_verification', {})
+          if evidence.get('source_commit') != sha or evidence.get('repository','').lower() != (owner+'/'+repo).lower() or evidence.get('scan_id') != scan:
+              raise SystemExit('Missing matching scan-stage distribution evidence')
+          if evidence.get('status') != 'verified' or evidence.get('redistribution_allowed') is not True:
+              raise SystemExit('Scan-stage distribution review not cleared; do not repeat vulnerability scans')
           out = pathlib.Path(os.environ['RUNNER_TEMP']) / 'program-publication'
           out.mkdir()
           # Acquire without passing the shared repository write token upstream.
@@ -96,6 +101,8 @@ jobs:
               if z.testzip() is not None:
                   raise SystemExit('Archive integrity failure')
           digest = hashlib.file_digest((out/'source.zip').open('rb'),'sha256').hexdigest()
+          if digest != evidence.get('archive_sha256'):
+              raise SystemExit('Archive differs from scan-stage verified archive')
           tag = 'advisory-' + owner.lower() + '-' + repo.lower() + '-' + sha
           metadata = {'status':'unapproved_source','scan_id':scan,'repository_url':url,'source_commit':sha,'sha256':digest,'report_path':str(report),'raw_advisory':result.get('advisory'),'deployment_eligibility':result.get('deployment_eligibility'),'run_url':result.get('run_url'),'archive_name':'source.zip','release_tag':tag}
           (out/'metadata.json').write_text(json.dumps(metadata,indent=2))
