@@ -25,6 +25,7 @@ def main():
                 if len(roots)!=1 or any(i.filename.startswith("/") or ".." in i.filename.split("/") or chr(92) in i.filename for i in entries):
                     raise ValueError("Unsafe archive paths")
                 licenses = []
+                license_blobs = {}
                 for i in entries:
                     if i.is_dir(): continue
                     name = i.filename.split("/",1)[-1]
@@ -34,6 +35,8 @@ def main():
                         result["flags"].append({"path":name,"reason":"file exceeds content screening bound"})
                         continue
                     data = z.read(i)
+                    if name in licenses:
+                        license_blobs[name] = hashlib.sha1(b'blob '+str(len(data)).encode()+bytes([0])+data).hexdigest()
                     if any(re.search(p,data) for p in patterns):
                         result["flags"].append({"path":name,"reason":"potential credential material"})
                     if re.search(r"(?:^|/)(?:[.]env|id_rsa|id_ed25519|credentials[.]json|.*[.]p12|.*[.]pfx)$",name,re.I):
@@ -41,8 +44,12 @@ def main():
                     if data.startswith((b"MZ",b"\x7fELF")) or name.lower().endswith((".exe",".dll",".so",".dylib",".msi",".apk",".whl",".jar",".zip",".7z",".rar",".tar",".gz",".pkl",".pickle",".pt",".pth")):
                         result["flags"].append({"path":name,"reason":"opaque executable, serialized or nested archive requires review"})
                 result["license_files"]=licenses
+                result["license_blob_ids"]=license_blobs
                 result["files_examined"]=sum(not i.is_dir() for i in entries)
                 result["status"]="review_required" if result["flags"] or not licenses else "screened_no_pattern_matches"
+                # Narrow allowlist of reviewed exact license texts, not a malware verdict.
+                if result["status"]=="screened_no_pattern_matches" and license_blobs.get("LICENSE")=="ae1dbfc5e74c6c9ebb3e46ea9ea8dde8a4a04ed8" and len(licenses)==1:
+                    result["distribution_decision"]={"status":"advisory_eligible","license":"Apache-2.0","license_blob":"ae1dbfc5e74c6c9ebb3e46ea9ea8dde8a4a04ed8","policy":"bounded-advisory-v1","scope":"Unapproved public source only; retain all notices; no installation clearance","limitations":result["limitations"]}
     except Exception as exc:
         result["error_type"]=type(exc).__name__
     dest.write_text(json.dumps(result,indent=2)+"\n")
