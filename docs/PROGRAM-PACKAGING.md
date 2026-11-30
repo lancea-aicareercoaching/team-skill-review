@@ -1,5 +1,9 @@
 # Functional program distribution (Skill Scanner V1 v1.2.0)
 
+## Plain-language publication results
+
+For routine publication responses, use at most 100 words plus links. Show program name, actual upload status (Published, Not uploaded, or In progress only if a real job is running), installation recommendation, one plain-language reason if unsuccessful, and the available next action or verified download link. Distinguish the original developer's download from a shared GitHub package. Mention material security warnings in one concise sentence. Keep checksums, file inventories, index details, authorization records and technical verification steps in detailed evidence, available on request. Do not use jargon such as advisory source publication, upstream reference, backend eligibility, or artifact provenance in routine user-facing text. Never imply publication succeeded before verifying readback. This changes presentation only; all verification and security requirements remain unchanged.
+
 ## User-authorized advisory source publication (authoritative)
 
 For a verified terminal software scan, the security recommendation and backend eligibility are advisory for **source snapshot distribution**, not an automatic refusal to publish source. An authorized user may explicitly choose Publish to shared GitHub despite unresolved findings or incomplete configured coverage. Do not require a separate manual review or repeat risk acknowledgment. This does not grant company security approval or installation authorization.
