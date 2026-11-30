@@ -1,0 +1,20 @@
+{
+  "source_repository": "https://github.com/doodledood/manifest-dev",
+  "source_commit": "10fcc17a274432a871b39fd4b4ec516ea9bf10bb",
+  "skill_path": "claude-plugins/manifest-dev-tools/skills/teach-me",
+  "scan_request": "scan-20261130-teachme-4b8c92f6d1",
+  "report_path": "scans/results/scan-20261130-teachme-4b8c92f6d1/report.json",
+  "source_blob": "cd7957564fbcff050917e606123ca8c6a78e2673",
+  "license": "MIT",
+  "skill_sha256": "f31aba85c1f33a6048d5b7e60350dbaa7906b16514a742d19ca101e0a77514d9",
+  "license_sha256": "677da22b43534002e1b6fb727b544274b89410645d7f8b55bce539245abd4bc3",
+  "archive_sha256": "41d58a1f89e6702c1e5ffb409479003e4da1410139a4dd79af4b1f502879dcc5",
+  "archive_type": "restored instruction-only ZIP, newly assembled from original bytes",
+  "approval": {
+    "date": "2026-11-30",
+    "scope": "explicit public GitHub publication of exact verified skill, license, archive, provenance, checksums and index; no ChatGPT installation"
+  },
+  "static_coverage": 100,
+  "findings": 0,
+  "runtime_tested": false
+}

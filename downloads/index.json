@@ -15,6 +15,26 @@
       "review_path": "scans/reviews/deeptutor/README.md",
       "result_path": "scans/results/scan-20261129-deeptutor-f19c4e82b6/result.json",
       "package_path": null
+    },
+    {
+      "id": "teach-me",
+      "name": "Teach Me",
+      "aliases": [
+        "teach me",
+        "teach-me"
+      ],
+      "kind": "skill",
+      "status": "approved",
+      "source_commit": "10fcc17a274432a871b39fd4b4ec516ea9bf10bb",
+      "skill_path": "downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/SKILL.md",
+      "skill_blob_sha": "cd7957564fbcff050917e606123ca8c6a78e2673",
+      "source_blob": "cd7957564fbcff050917e606123ca8c6a78e2673",
+      "license": "MIT",
+      "review_path": "downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/provenance.json",
+      "result_path": "scans/results/scan-20261130-teachme-4b8c92f6d1/result.json",
+      "package_path": "downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/teach-me-10fcc17a.zip",
+      "package_sha256": "41d58a1f89e6702c1e5ffb409479003e4da1410139a4dd79af4b1f502879dcc5",
+      "publication_scope": "public GitHub distribution; no workspace installation"
     }
   ]
 }
