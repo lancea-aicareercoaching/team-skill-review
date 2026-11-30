@@ -72,12 +72,29 @@ jobs:
           submodules: false
           lfs: false
           persist-credentials: false
+      - name: Detect supported candidate languages without executing code
+        id: languages
+        run: |
+          python3 - <<'PY'
+          import os, subprocess
+          from pathlib import PurePosixPath
+          files = subprocess.check_output(["git", "-C", "candidate", "ls-files", "-z"]).decode("utf-8", "surrogateescape").split("\\0")
+          suffixes = {PurePosixPath(p).suffix.lower() for p in files if p}
+          languages = []
+          if suffixes & {".py", ".pyw"}:
+              languages.append("python")
+          if suffixes & {".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".mts", ".cts"}:
+              languages.append("javascript-typescript")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write("languages=" + ",".join(languages) + "\\n")
+          PY
       - name: Initialize static CodeQL
         id: init
+        if: steps.languages.outputs.languages != ''
         continue-on-error: true
         uses: github/codeql-action/init@v4
         with:
-          languages: python,javascript-typescript
+          languages: ${{ steps.languages.outputs.languages }}
           build-mode: none
           config: |
             paths:
