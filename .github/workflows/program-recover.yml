@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
         with:
-          fetch-depth: 2
+          fetch-depth: 0
           persist-credentials: false
       - name: Verify original request and completed scan jobs
         run: |
@@ -87,8 +87,10 @@ jobs:
                   payload=z.read(i)
                   if name in ('result.json','report.json'):
                       # Repair only the exact previously committed serialization defect.
-                      if payload.endswith(b'}'+bytes([92])+b'u005cn'):
-                          payload=payload[:-7]+bytes([10])
+                      for suffix in (bytes([92])+b'n', bytes([92])+b'u005cn'):
+                          if payload.endswith(b'}'+suffix):
+                              payload=payload[:-len(suffix)]+bytes([10])
+                              break
                       json.loads(payload)
                   (dest/name).write_bytes(payload)
           result=json.loads((dest/'result.json').read_text())
