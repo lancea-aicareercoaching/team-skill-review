@@ -1,0 +1,54 @@
+name: Review existing program distribution eligibility
+on:
+  push:
+    branches: [main]
+    paths: ['scans/distribution-requests/*.json']
+  workflow_dispatch:
+    inputs:
+      scan_id:
+        description: Existing terminal software scan ID
+        required: true
+        type: string
+      source_commit:
+        description: Exact scanned source SHA
+        required: true
+        type: string
+permissions:
+  contents: write
+concurrency:
+  group: program-distribution-review
+  cancel-in-progress: false
+jobs:
+  review:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      SCAN_ID: ${{ inputs.scan_id }}
+      SOURCE_COMMIT: ${{ inputs.source_commit }}
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify distribution policy regression cases
+        run: python3 -m unittest discover -s scans/tests -p test_distribution_policy.py
+      - name: Load distribution-only request
+        if: github.event_name == 'push'
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re, subprocess
+          paths=subprocess.check_output(['git','diff-tree','--no-commit-id','--name-only','--diff-filter=A','-r',os.environ['GITHUB_SHA']],text=True).splitlines()
+          paths=[p for p in paths if re.fullmatch(r'scans/distribution-requests/[a-z0-9-]+[.]json',p)]
+          if len(paths)!=1: raise SystemExit('Expected exactly one new distribution request')
+          req=json.loads(pathlib.Path(paths[0]).read_text())
+          scan,sha=req['scan_id'],req['source_commit']
+          if not re.fullmatch(r'scan-[a-z0-9-]{8,60}',scan) or not re.fullmatch(r'[0-9a-f]{40}',sha):
+              raise SystemExit('Invalid distribution request identity')
+          with open(os.environ['GITHUB_ENV'],'a') as f:
+              f.write('SCAN_ID='+scan+chr(10)+'SOURCE_COMMIT='+sha+chr(10))
+          PY
+      - name: Record distribution-only decision without rescanning
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scans/scripts/distribution_review.py

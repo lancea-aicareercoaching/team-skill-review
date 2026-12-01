@@ -1,5 +1,6 @@
 """Bounded source distribution screening; never execute candidate files."""
 import hashlib, json, os, pathlib, re, subprocess, tempfile, zipfile
+from distribution_policy import derive_decision
 
 def main():
     scan = os.environ["REQUEST_ID"]
@@ -47,10 +48,10 @@ def main():
                 result["license_blob_ids"]=license_blobs
                 result["files_examined"]=sum(not i.is_dir() for i in entries)
                 result["status"]="review_required" if result["flags"] or not licenses else "screened_no_pattern_matches"
-                # Narrow allowlist of reviewed exact license texts, not a malware verdict.
-                if result["status"]=="screened_no_pattern_matches" and license_blobs.get("LICENSE")=="ae1dbfc5e74c6c9ebb3e46ea9ea8dde8a4a04ed8" and len(licenses)==1:
-                    result["distribution_decision"]={"status":"advisory_eligible","license":"Apache-2.0","license_blob":"ae1dbfc5e74c6c9ebb3e46ea9ea8dde8a4a04ed8","policy":"bounded-advisory-v1","scope":"Unapproved public source only; retain all notices; no installation clearance","limitations":result["limitations"]}
+                if result["status"] == "screened_no_pattern_matches":
+                    result["distribution_decision"] = derive_decision(result, archive)
     except Exception as exc:
+        result["status"] = "incomplete"
         result["error_type"]=type(exc).__name__
     dest.write_text(json.dumps(result,indent=2)+"\n")
 
