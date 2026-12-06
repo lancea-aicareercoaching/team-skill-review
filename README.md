@@ -1,54 +1,65 @@
 # Team Skill Review
 
-Shared cloud security scanner and reviewed GitHub skill library.
+Shared cloud security scanning and reviewed source library for AI Career Coaching.
 
-## Start here — Skill Scanner V1
+## Start here
 
-1. Use the team's current **Skill Scanner V1 (v1.4.0)** package in ChatGPT. If you do not have it, obtain the current package from the team; the old v0.2.1 source in the archive is not the current package.
-2. Connect GitHub using an account authorized to create scan requests in this repository and read results.
-3. Start a chat, select Skill Scanner V1, and paste a public GitHub link. For example:
-   - `Scan this GitHub skill: [link]`
-   - `Scan this GitHub program: [link]`
-4. Let GitHub Actions run. Return to the chat to retrieve the matching result if it is still running. No local terminal or candidate installation is needed.
-5. Read the short recommendation and open the linked report if more detail is needed.
+Use **Skill Scanner V1 (v1.4.13)** in ChatGPT or import the same package into Claude. Obtain the current package from the team maintainer. Connect GitHub with authorized access; submitting scans requires write capability.
 
-[View scan activity](https://github.com/lancea-aicareercoaching/team-skill-review/actions) · [Skill scan protocol](docs/CHAT-SCAN-PROTOCOL.md) · [Program scan protocol](docs/PROGRAM-SCAN-PROTOCOL.md)
+1. Select Skill Scanner V1 and enter `Scan [GitHub URL]`.
+2. Keep the scan ID and return to check the result when the cloud workflow finishes.
+3. Read the recommendation and coverage limitations, then choose an eligible retrieval or download option.
+
+No terminal or automatic candidate installation is required.
+
+| Resource | Link |
+| --- | --- |
+| Team SOP | [Scanner setup and walkthrough](https://docs.google.com/document/d/1xFXqhU2k-c5-RtBHS5sepS4xwrqc4kCPl8Olyiv_j6I/edit) |
+| AI skills | [Shared skill index](downloads/index.json) |
+| Software source downloads | [Advisory library](downloads/advisory-index.json) · [Releases](https://github.com/lancea-aicareercoaching/team-skill-review/releases) |
+| Scan reports | [Results](scans/results/) |
+| Cloud scan activity | [Actions](https://github.com/lancea-aicareercoaching/team-skill-review/actions) |
+| Retrieval instructions | [Shared library guide](docs/SHARED-LIBRARY.md) |
+
+## Reviewed examples
+
+| Item | Type | Status and links |
+| --- | --- | --- |
+| Teach Me | AI skill | Controlled team testing only: [reviewed files](downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/) · [usage guide](docs/TEACH-ME-GUIDE.md) |
+| DeepTutor | Software | Proceed with caution: [report](scans/results/scan-20261201-deeptutor-7a3f92c6b8/report.json) · [published source](https://github.com/lancea-aicareercoaching/team-skill-review/releases/tag/advisory-hkuds-deeptutor-122cd9846e692fe8e5637815a626e906d4f7dc9c) |
+| Black | Software | Proceed with caution: [report](scans/results/scan-20261201-black-573c81eb-a6d9/report.json) · [published source](https://github.com/lancea-aicareercoaching/team-skill-review/releases/tag/advisory-psf-black-573c81eb4628d376165c6c4f6e2893801c150d0f) |
+
+Published advisory source is security-reviewed source, not cleared for deployment. Review the exact pinned version and unresolved findings before deciding on manual setup. Static checks are not proof of safety.
 
 ## Understand the result
 
-The scanner distinguishes AI skills from software programs. Skill scans use NVIDIA SkillSpector. Program scans use CodeQL, OSV and bounded SkillSpector inspection of embedded skills. Results describe static evidence, not guaranteed runtime safety.
+AI skills use NVIDIA SkillSpector. Software reviews use CodeQL, OSV and bounded SkillSpector inspection of embedded skills.
 
 | Recommendation | Meaning |
 | --- | --- |
-| Okay to install | Review supports suitability within the inspected scope. |
-| Okay to install with caution | Remaining uncertainties are verified nonmaterial; follow stated conditions. |
-| Proceed with caution | Material uncertainties remain; this is not clearance to deploy. |
-| Do not install | Confirmed material risks, or an assessment that cannot support safe use. |
+| Okay to install | Evidence supports suitability within the inspected scope. |
+| Okay to install with caution | Follow the stated conditions and verified limitations. |
+| Proceed with caution | Material uncertainty remains; not deployment clearance. |
+| Do not install | Evidence does not support installation. |
 
-Repository popularity helps establish credibility but does not override security findings or missing material coverage. Save only cleared, explicitly approved versions for team use. Do not automatically install programs.
+Recommendation, deployment clearance and source publication eligibility are separate. Never automatically install programs.
 
-## Shared skills and programs
+## Maintainer reference
 
-[Shared library index](downloads/index.json) · [Library retrieval guide](docs/SHARED-LIBRARY.md) · [Program packaging requirements](docs/PROGRAM-PACKAGING.md) · [Manual program approval](docs/MANUAL-PROGRAM-APPROVAL.md)
+- [Skill scan protocol](docs/CHAT-SCAN-PROTOCOL.md)
+- [Program scan protocol](docs/PROGRAM-SCAN-PROTOCOL.md)
+- [Cloud publisher protocol](docs/CLOUD-PUBLISHER-PROTOCOL.md)
+- [Program packaging](docs/PROGRAM-PACKAGING.md)
+- [Manual program approval](docs/MANUAL-PROGRAM-APPROVAL.md)
 
-- **Teach Me:** [reviewed skill and download](downloads/skills/teach-me/10fcc17a274432a871b39fd4b4ec516ea9bf10bb/), [usage guide](docs/TEACH-ME-GUIDE.md). Available for controlled team testing; independent teammate use and Claude compatibility are not yet verified.
-- **DeepTutor:** [program under review](scans/reviews/deeptutor/). Proceed with caution; no functional package is published until clearance and artifact verification.
-- This repository is currently public. Read access is available; authenticated write access and organization ownership must be verified separately. Never submit private client data, secrets or confidential source.
-
-## Where things live
-
-| Location | Purpose |
+| Directory | Purpose |
 | --- | --- |
-| [downloads/](downloads/) | Reviewed skill sources, downloads and checksums |
-| [scans/](scans/) | One-click access to workflows, requests and results |
-| [docs/](docs/) | Organized guides and technical protocols |
-| [archive/](archive/) | Retired workflows, old packages, historical tests and review records |
-| `scans/results/` | Matching scan reports and evidence |
-| `scans/skill-requests/`, `scans/program-requests/`, `scans/cache/` | Scanner request and reuse records; leave intact |
-| `.github/workflows/` | Required GitHub Actions location |
+| [downloads/](downloads/) | Reviewed sources and library indexes |
+| [scans/](scans/) | Requests, cache, results and evidence |
+| [docs/](docs/) | Technical documentation |
+| [archive/](archive/) | Historical records and retired packages |
+| `.github/workflows/` | Active cloud workflows |
 
-Keep the Google Drive knowledge base separate. Preserve licenses and pinned source revisions. Do not delete scan evidence or alter the active workflows as part of routine library maintenance.
+Keep functional paths, reports, licenses and checksums intact. The repository is public: never submit private client data, secrets or confidential source. ChatGPT scanning and Claude library retrieval have been tested by the maintainer; independent teammate use and Claude scan submission remain unverified. Installed skill packages do not synchronize automatically.
 
-**Team setup:** The cloud scanning paths have been tested in ChatGPT. Cross-account use, company ownership transfer and other AI platform compatibility still require verification.
-
-**Migration:** Use v1.4.0 or a compatible later package with this layout. Older versions reference the retired root paths. Existing evidence was moved without changing raw report bytes; old links can be recovered from [the pre-migration commit](https://github.com/lancea-aicareercoaching/team-skill-review/tree/b02d9eaddb79edbd626ed1da0fb4a39229d91d6c).
+Historical layout migration: [pre-migration commit](https://github.com/lancea-aicareercoaching/team-skill-review/tree/b02d9eaddb79edbd626ed1da0fb4a39229d91d6c). Use the current package rather than archived versions.
